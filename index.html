@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контрольная работа № 6</title>
+    <style>
+        /* ========== СТИЛИ (ПОЛНОСТЬЮ РАБОЧИЕ) ========== */
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f5f7fa 0%, #e9edf5 100%);
+            margin: 0;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            padding: 30px 25px;
+            position: relative;
+            z-index: 20;
+        }
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            font-size: 2.1rem;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 0 #d4e3fd;
+            letter-spacing: 2px;
+        }
+        .sub-motto {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: bold;
+            background: #ffeaa5;
+            padding: 15px;
+            border-radius: 60px 20px 60px 20px;
+            color: #2d3436;
+            margin-bottom: 25px;
+            border: 4px solid #fdcb6e;
+            box-shadow: 0 6px 0 #b78c3a;
+        }
+        .progress-area {
+            background: #dfe6e9;
+            border-radius: 50px;
+            padding: 18px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 2px solid #74b9ff;
+        }
+        .counter-box {
+            background: #0984e3;
+            padding: 10px 25px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: inset 0 -4px 0 #0652a0;
+        }
+        .attempt-message {
+            background: #fdcb6e;
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #2d3436;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .register-block {
+            background: #b2e0ff;
+            padding: 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: baseline;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            border: 3px solid #0984e3;
+        }
+        .register-label {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #0652a0;
+        }
+        #fullName {
+            flex: 1;
+            min-width: 260px;
+            padding: 16px 20px;
+            font-size: 1.3rem;
+            border: 4px solid #6c5ce7;
+            border-radius: 60px;
+            outline: none;
+            font-weight: 600;
+        }
+        .btn-start, .btn-next {
+            background: #00b894;
+            border: none;
+            color: white;
+            font-size: 1.7rem;
+            font-weight: bold;
+            padding: 12px 45px;
+            border-radius: 60px;
+            cursor: pointer;
+            border-bottom: 8px solid #008a6b;
+            transition: 0.07s;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .btn-start:active, .btn-next:active {
+            border-bottom-width: 2px;
+            transform: translateY(6px);
+        }
+        .btn-start:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-bottom-width: 8px;
+            transform: none;
+        }
+        .task-page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .active-page {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0.3; } to { opacity: 1; }
+        }
+        .task-header {
+            font-size: 1.5rem;
+            background: #6c5ce7;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px 50px 20px 20px;
+            font-weight: bold;
+        }
+        .columns-3 {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .col {
+            background: #f1f2f6;
+            padding: 20px 15px;
+            border-radius: 30px;
+            box-shadow: inset 0 0 0 2px white, inset 0 0 0 5px #dfe4ea;
+        }
+        .example-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .example-text {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 3px solid #74b9ff;
+        }
+        select {
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 8px 8px;
+            border-radius: 40px;
+            border: 4px solid #0984e3;
+            background: #ffeaa5;
+            cursor: pointer;
+            transition: 0.1s;
+            width: 120px;
+            text-align: center;
+            color: #2d3436;
+            appearance: none;
+        }
+        select:hover {
+            transform: scale(1.02);
+            border-color: #e84342;
+        }
+        .correct-highlight {
+            font-weight: bold;
+            color: #0a7e1a;
+            background: #b0f0b0;
+            padding: 0 6px;
+            border-radius: 20px;
+        }
+        .rect-container {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+        .rectangle-draw {
+            background: #ffb8b8;
+            width: 180px;
+            height: 120px;
+            border: 6px solid #2d3436;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d3436;
+            text-shadow: 1px 1px white;
+            position: relative;
+        }
+        .inside-rect {
+            background: rgba(255,255,255,0.6);
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+        .side-label-top {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2d3436;
+            background: transparent;
+            border: none;
+            white-space: nowrap;
+        }
+        .side-label-right {
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2d3436;
+            background: transparent;
+            border: none;
+        }
+        .grid-canvas-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 20px;
+        }
+        canvas {
+            border: 4px solid #2d3436;
+            background: white;
+        }
+        .solution-input, .task-input {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3rem;
+            border: 5px solid #74b9ff;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-weight: 500;
+            background: #fdffd4;
+            resize: vertical;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .connector-wrapper {
+            position: relative;
+            display: flex;
+            gap: 100px;
+            justify-content: center;
+            background: #a29bfe;
+            padding: 30px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            min-height: 380px;
+        }
+        .left-col, .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 5;
+            width: 200px;
+        }
+        .connector-item {
+            background: #473a8b;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 3px solid #ffd32a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.1s;
+            user-select: none;
+            text-align: center;
+            word-break: break-word;
+        }
+        .connector-item.selected {
+            background: #e84342;
+            border-color: #fff200;
+            transform: scale(1.02);
+        }
+        .connector-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .connector-svg svg {
+            width: 100%;
+            height: 100%;
+        }
+        .connect-line {
+            stroke: #fff200;
+            stroke-width: 4;
+            stroke-linecap: round;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+        .expr-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f0fe;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 1.7rem;
+        }
+        .expr-cell input {
+            width: 100px;
+            font-size: 1.7rem;
+            border-radius: 20px;
+            border: 4px solid #0984e3;
+            text-align: center;
+            font-weight: bold;
+            padding: 5px;
+        }
+        .final-result-block {
+            background: #1e272e;
+            padding: 50px 40px;
+            border-radius: 80px;
+            color: white;
+            text-align: center;
+            margin-top: 40px;
+            border: 8px solid #ffd32a;
+            position: relative;
+            z-index: 30;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .final-grade {
+            font-size: 8rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 30px #ffa801, 0 0 60px #ffd32a;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .final-message {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffeaa5;
+        }
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+        .star {
+            position: absolute;
+            bottom: -50px;
+            color: gold;
+            font-size: 1.8rem;
+            animation: fly 4s linear forwards;
+            text-shadow: 0 0 15px orange;
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        .btn-next {
+            margin-top: 30px;
+        }
+        .warning-message {
+            color: #e84118;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-container" id="starfield"></div>
+    <div class="main-container" id="app">
+        <h1>Контрольная работа № 6</h1>
+        <div class="sub-motto">Мы стараемся, мы умеем - все задания одолеем!</div>
+        
+        <!-- СЧЁТЧИК ПРОГРЕССА (только первые верные попытки) -->
+        <div class="progress-area">
+            <span class="counter-box" id="scoreCounter">✅ Верно с первой попытки: 0 / 7</span>
+            <span class="attempt-message" id="attemptMsg"></span>
+        </div>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <div id="registerSection" class="register-block">
+            <span class="register-label">📝 Фамилия, имя:</span>
+            <input type="text" id="fullName" placeholder="например: Иванов Иван" autocomplete="off">
+            <button id="startBtn" class="btn-start">🚀 Начать</button>
+        </div>
+
+        <!-- СТРАНИЦЫ ЗАДАНИЙ -->
+        <div id="taskPagesContainer">
+            <!-- 1 -->
+            <div id="task1Page" class="task-page">
+                <div class="task-header">1. Таблица умножения и деления</div>
+                <p style="font-size:1.5rem; font-weight:bold;">Вставь пропущенные числа</p>
+                <div id="task1Columns" class="columns-3"></div>
+                <div id="warning1" class="warning-message" style="display:none;">⚠️ Заполни пропуски в примерах!</div>
+                <button id="next1" class="btn-next">➡️ Следующее задание</button>
+            </div>
+            <!-- 2 -->
+            <div id="task2Page" class="task-page">
+                <div class="task-header">2. Площадь прямоугольника. Нахождение неизвестной стороны</div>
+                <p style="font-size:1.5rem;">Найди неизвестную сторону прямоугольника</p>
+                <div class="rect-container">
+                    <div style="position: relative;">
+                        <div class="rectangle-draw">
+                            <div class="inside-rect">S=72 кв. см</div>
+                        </div>
+                        <div class="side-label-top">9 см</div>
+                        <div class="side-label-right">?</div>
+                    </div>
+                </div>
+                <p style="font-size:1.3rem; font-weight:bold;">Запиши решение и ответ:</p>
+                <textarea id="task2Solution" class="solution-input" placeholder="Решение и ответ" style="width:100%;"></textarea>
+                <div id="warning2" class="warning-message" style="display:none;">⚠️ Напиши решение и ответ!</div>
+                <button id="next2" class="btn-next">➡️ Следующее задание</button>
+            </div>
+            <!-- 3 -->
+            <div id="task3Page" class="task-page">
+                <div class="task-header">3. Нахождение площади фигуры по палетке</div>
+                <p style="font-size:1.5rem;">Найди площадь фигуры</p>
+                <div class="grid-canvas-container">
+                    <canvas id="paletteCanvas" width="400" height="300"></canvas>
+                </div>
+                <textarea id="task3Solution" class="solution-input" placeholder="Запиши решение"></textarea>
+                <div id="warning3" class="warning-message" style="display:none;">⚠️ Запиши решение!</div>
+                <button id="next3" class="btn-next">➡️ Следующее задание</button>
+            </div>
+            <!-- 4 -->
+            <div id="task4Page" class="task-page">
+                <div class="task-header">4. Задача</div>
+                <p style="font-size:1.5rem;">Прочитай и реши задачу:</p>
+                <p style="background:#fffacd; padding:20px; font-size:1.4rem; border-radius:20px;">📘 На одной грядке посадили 7 ряда помидоров, по 9 штук в каждом, на другой - 29 помидоров. Сколько всего помидоров посадили на двух грядках?</p>
+                <textarea id="task4Answer" rows="4" class="solution-input" placeholder="Запиши решение и ответ"></textarea>
+                <div id="warning4" class="warning-message" style="display:none;">⚠️ Запиши решение и ответ!</div>
+                <button id="next4" class="btn-next">➡️ Следующее задание</button>
+            </div>
+            <!-- 5 -->
+            <div id="task5Page" class="task-page">
+                <div class="task-header">5. Доли. Обозначение долей дробями</div>
+                <p style="font-size:1.5rem;">Соедини правильно столбики (кликни слева, затем справа)</p>
+                <div id="connectorTask5" class="connector-wrapper"></div>
+                <div id="warning5" class="warning-message" style="display:none;">⚠️ Соедини все пары правильно!</div>
+                <button id="next5" class="btn-next">➡️ Следующее задание</button>
+            </div>
+            <!-- 6 -->
+            <div id="task6Page" class="task-page">
+                <div class="task-header">6. Нахождение несколько долей числа</div>
+                <p style="font-size:1.5rem;">Прочитай задачу и запиши решение:</p>
+                <p style="background:#dcdde1; padding:15px; font-size:1.7rem;">🔢 Вычисли 3/7 от числа 14</p>
+                <textarea id="task6Solution" class="solution-input" placeholder="Запиши решение"></textarea>
+                <div id="warning6" class="warning-message" style="display:none;">⚠️ Запиши решение!</div>
+                <button id="next6" class="btn-next">➡️ Следующее задание</button>
+            </div>
+            <!-- 7 -->
+            <div id="task7Page" class="task-page">
+                <div class="task-header">7. Решение математических выражений</div>
+                <p style="font-size:1.5rem;">Реши выражения и вставь пропущенные числа:</p>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; background:#e8f0fe; padding:30px; border-radius:50px;">
+                    <div class="expr-cell">5 • 7 : (71 - 66) = <input id="expr1" type="text" placeholder="?"></div>
+                    <div class="expr-cell">32 : 8 • 9 + 18 = <input id="expr2" type="text" placeholder="?"></div>
+                    <div class="expr-cell">27 : 3 • 5 + (35 : 5) = <input id="expr3" type="text" placeholder="?"></div>
+                    <div class="expr-cell">6 • 6 – 5 • 5 = <input id="expr4" type="text" placeholder="?"></div>
+                </div>
+                <div id="warning7" class="warning-message" style="display:none;">⚠️ Заполни все ответы!</div>
+                <button id="finishBtn" class="btn-next" style="background:#e84342;">🏁 Завершить работу</button>
+            </div>
+        </div>
+
+        <!-- ФИНАЛЬНЫЙ РЕЗУЛЬТАТ -->
+        <div id="finalResultPanel" style="display:none;" class="final-result-block"></div>
+    </div>
+
+    <script>
+        // ════════════════════════════════════════════════════════════════════
+        // ГУГЛ ТАБЛИЦА — ССЫЛКА НА ВАШ СКРИПТ (НЕ МЕНЯТЬ)
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3_gkdieykO_DkzMSvHBbfQZA1t-EtdtsdNoX2_RawKCdg7TY-AYKvA9cLIi_E2rBoeA/exec';
+        
+        // ---------------------------------------------------------
+        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        let currentTask = 0;
+        let firstName = '', lastName = '';
+        let scoreFirstTry = 0;          // количество верных первых попыток (будет отправлено как correct)
+        let taskFirstTryDone = [false, false, false, false, false, false, false];
+        
+        // ЭТАЛОННЫЕ ОТВЕТЫ
+        const T2_ANSWER = "8"; 
+        const T3_REGEX = /площадь\s*=\s*6\s*\+\s*7\s*=\s*13\s*кв\.?\s*см/i;
+        const T4_FULL = /9\s*[х\*]\s*7\s*=\s*63.*29.*92/si;
+        const T6_CORRECT = /14\s*[:/]\s*7\s*[х\*]\s*3\s*=\s*6/i;
+        const EXPR_CORRECT = ["7", "54", "52", "11"];
+        
+        // ----------- БАЗОВЫЕ ПРИМЕРЫ ДЛЯ ЗАДАНИЯ 1 ----------
+        const baseExamples = [
+            ["40 : _ = 8", [5,6,7], 5],
+            ["_ х 7 = 56", [8,9,6], 8],
+            ["4 х _ = 32", [8,9,7], 8],
+            ["45 : _ = 9", [5,4,6], 5],
+            ["_ : 8 = 9", [72,62,63], 72],
+            ["8 х _ = 48", [6,7,5], 6],
+            ["_ х 8 = 24", [3,4,5], 3],
+            ["_ х 7 = 28", [4,3,5], 4],   // ИСПРАВЛЕНО: умножение вместо деления
+            ["21 : _ = 3", [7,6,4], 7],
+            ["_ х 6 = 42", [7,8,6], 7],
+            ["3 х _ = 27", [9,7,8], 9],
+            ["63 : _ = 7", [9,8,6], 9],
+            ["8 х _ = 64", [8,6,7], 8],
+            ["_ : 9 = 4", [36,45,54], 36],
+            ["_ х 5 = 45", [9,8,7], 9],
+            ["80 : _ = 8", [10,9,8], 10],
+            ["9 х _ = 0", [0,9,10], 0],
+            ["54 : _ = 9", [6,7,9], 6]
+        ];
+
+        // ---------------------------------------------------------
+        // ИНИЦИАЛИЗАЦИЯ
+        const nameInput = document.getElementById('fullName');
+        const startBtn = document.getElementById('startBtn');
+        const registerSection = document.getElementById('registerSection');
+        const taskPages = document.querySelectorAll('.task-page');
+        const counterSpan = document.getElementById('scoreCounter');
+        const attemptMsg = document.getElementById('attemptMsg');
+        
+        // РЕГИСТРАЦИЯ (если только фамилия — пропускаем, если только имя — просим полное)
+        startBtn.addEventListener('click', function(){
+            let val = nameInput.value.trim();
+            if (val === '') { 
+                alert('Пожалуйста, введите фамилию и имя.'); 
+                return; 
+            }
+            let parts = val.split(' ');
+            if (parts.length === 1) {
+                // Только фамилия — разрешаем
+                lastName = val;
+                firstName = '';
+            } else {
+                lastName = parts[0];
+                firstName = parts.slice(1).join(' ');
+            }
+            registerSection.style.display = 'none';
+            currentTask = 1;
+            showTask(1);
+        });
+
+        function showTask(num) {
+            taskPages.forEach(p => p.classList.remove('active-page'));
+            document.getElementById(`task${num}Page`).classList.add('active-page');
+            if (num === 1) buildTask1();
+            if (num === 3) drawTriangleCanvas();
+            if (num === 5) buildConnectorTask5();
+            currentTask = num;
+            for (let i=1;i<=7;i++) {
+                let warn = document.getElementById(`warning${i}`);
+                if (warn) warn.style.display = 'none';
+            }
+        }
+
+        // ----------- ПЕРЕМЕШИВАНИЕ МАССИВА ----------
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // ----------- ЗАДАНИЕ 1 (ВАРИАНТЫ ПЕРЕМЕШАНЫ) ----------
+        function buildTask1() {
+            let colsHtml = ['', '', ''];
+            // Для каждого примера перемешиваем варианты ответов
+            let shuffledExamples = baseExamples.map(ex => {
+                let shuffledOptions = shuffleArray([...ex[1]]);
+                return [ex[0], shuffledOptions, ex[2]];
+            });
+
+            for (let i = 0; i < shuffledExamples.length; i++) {
+                let colIdx = Math.floor(i / 6);
+                let ex = shuffledExamples[i];
+                let exampleStr = ex[0];
+                let options = ex[1];
+                let correct = ex[2];
+                let selectId = `select_${i}`;
+                
+                let rowHtml = `<div class="example-row">
+                    <span class="example-text">${exampleStr.replace('_', '<span id="ans_'+i+'" style="font-weight:bold; min-width:30px;">?</span>')}</span>
+                    <select id="${selectId}" data-correct="${correct}" data-index="${i}" data-firsttry="true">`;
+                rowHtml += `<option value="">Выбери</option>`;
+                options.forEach(opt => rowHtml += `<option value="${opt}">${opt}</option>`);
+                rowHtml += `</select></div>`;
+                colsHtml[colIdx] += rowHtml;
+            }
+            document.getElementById('task1Columns').innerHTML = `<div class="col">${colsHtml[0]}</div><div class="col">${colsHtml[1]}</div><div class="col">${colsHtml[2]}</div>`;
+            
+            document.querySelectorAll('select[id^="select_"]').forEach(sel => {
+                sel.addEventListener('change', function(e) {
+                    let index = this.dataset.index;
+                    let correct = parseInt(this.dataset.correct);
+                    let selected = parseInt(this.value);
+                    let spanAns = document.getElementById(`ans_${index}`);
+                    const isFirstTry = this.dataset.firsttry === 'true';
+                    
+                    if (selected === correct) {
+                        spanAns.innerText = selected;
+                        spanAns.className = 'correct-highlight';
+                        if (isFirstTry && !taskFirstTryDone[0]) {
+                            taskFirstTryDone[0] = true;
+                            scoreFirstTry++;
+                            counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                            attemptMsg.innerText = '🎉 Верно с первой попытки!';
+                        } else if (!isFirstTry) {
+                            attemptMsg.innerText = '⚠️ Верно, но решено не с первой попытки!';
+                        }
+                    } else {
+                        spanAns.innerText = '?';
+                        spanAns.className = '';
+                    }
+                    this.dataset.firsttry = 'false';
+                    checkTask1Filled();
+                });
+            });
+            checkTask1Filled();
+        }
+
+        function checkTask1Filled() {
+            let selects = document.querySelectorAll('select[id^="select_"]');
+            let allFilled = true;
+            selects.forEach(sel => { if (sel.value === "") allFilled = false; });
+            document.getElementById('next1').disabled = !allFilled;
+            document.getElementById('warning1').style.display = allFilled ? 'none' : 'block';
+        }
+
+        // ----------- ЗАДАНИЕ 2 ----------
+        document.getElementById('task2Solution').addEventListener('input', function(e) {
+            let val = e.target.value.trim();
+            let nextBtn = document.getElementById('next2');
+            let warn = document.getElementById('warning2');
+            let filled = val !== "";
+            warn.style.display = filled ? 'none' : 'block';
+            nextBtn.disabled = !filled;
+            if (filled && /72\s*[:/]\s*9\s*=\s*8/.test(val) && !taskFirstTryDone[1]) {
+                taskFirstTryDone[1] = true;
+                scoreFirstTry++;
+                counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                attemptMsg.innerText = '🎉 Верно с первой попытки!';
+            }
+        });
+
+        // ----------- ЗАДАНИЕ 3 (CANVAS) ----------
+        function drawTriangleCanvas() {
+            let canvas = document.getElementById('paletteCanvas');
+            let ctx = canvas.getContext('2d');
+            ctx.clearRect(0,0,400,300);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0,0,400,300);
+            ctx.strokeStyle = '#2d3436';
+            ctx.lineWidth = 0.8;
+            for (let i=0;i<=16;i++) {
+                ctx.beginPath();
+                ctx.moveTo(i*25, 0);
+                ctx.lineTo(i*25, 300);
+                ctx.strokeStyle = '#2d3436';
+                ctx.stroke();
+            }
+            for (let i=0;i<=12;i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i*25);
+                ctx.lineTo(400, i*25);
+                ctx.strokeStyle = '#2d3436';
+                ctx.stroke();
+            }
+            ctx.fillStyle = 'rgba(255,99,132,0.15)';
+            ctx.strokeStyle = '#d63031';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(50,200);
+            ctx.lineTo(350,200);
+            ctx.lineTo(200,50);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        document.getElementById('task3Solution').addEventListener('input', function(e) {
+            let val = e.target.value.trim();
+            let nextBtn = document.getElementById('next3');
+            let warn = document.getElementById('warning3');
+            let filled = val !== "";
+            warn.style.display = filled ? 'none' : 'block';
+            nextBtn.disabled = !filled;
+            if (filled && T3_REGEX.test(val) && !taskFirstTryDone[2]) {
+                taskFirstTryDone[2] = true;
+                scoreFirstTry++;
+                counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                attemptMsg.innerText = '🎉 Верно с первой попытки!';
+            }
+        });
+
+        // ----------- ЗАДАНИЕ 4 ----------
+        document.getElementById('task4Answer').addEventListener('input', function(e) {
+            let val = e.target.value.trim();
+            let nextBtn = document.getElementById('next4');
+            let warn = document.getElementById('warning4');
+            let filled = val !== "";
+            warn.style.display = filled ? 'none' : 'block';
+            nextBtn.disabled = !filled;
+            if (filled && T4_FULL.test(val) && !taskFirstTryDone[3]) {
+                taskFirstTryDone[3] = true;
+                scoreFirstTry++;
+                counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                attemptMsg.innerText = '🎉 Верно с первой попытки!';
+            }
+        });
+
+        // ----------- ЗАДАНИЕ 5 (ЛИНИИ БЕЗ СТРЕЛОК) ----------
+        let leftItems = [], rightItems = [];
+        let selectedLeftIndex = null;
+        let pairs = [];
+
+        function buildConnectorTask5() {
+            let leftTexts = ['две восьмых', 'пять девятых', 'три пятнадцатых', 'семь десятых', 'девять двенадцатых', 'десять пятнадцатых'];
+            let rightTexts = ['2/8', '5/9', '3/15', '7/10', '9/12', '10/15'];
+            let shuffledRight = shuffleArray([...rightTexts]);
+            
+            let container = document.getElementById('connectorTask5');
+            container.innerHTML = `
+                <div class="left-col" id="leftCol5"></div>
+                <div class="right-col" id="rightCol5"></div>
+                <div class="connector-svg" id="connectorSvg5">
+                    <svg width="100%" height="100%"></svg>
+                </div>
+            `;
+            
+            let leftCol = document.getElementById('leftCol5');
+            let rightCol = document.getElementById('rightCol5');
+            
+            leftTexts.forEach((text, idx) => {
+                let div = document.createElement('div');
+                div.className = 'connector-item';
+                div.dataset.leftIdx = idx;
+                div.textContent = text;
+                leftCol.appendChild(div);
+            });
+            
+            shuffledRight.forEach((text, idx) => {
+                let div = document.createElement('div');
+                div.className = 'connector-item';
+                div.dataset.rightIdx = idx;
+                div.textContent = text;
+                rightCol.appendChild(div);
+            });
+            
+            leftItems = Array.from(leftCol.children);
+            rightItems = Array.from(rightCol.children);
+            pairs = [];
+            selectedLeftIndex = null;
+            drawLines();
+            
+            leftItems.forEach(el => el.addEventListener('click', onLeftClick));
+            rightItems.forEach(el => el.addEventListener('click', onRightClick));
+        }
+
+        function onLeftClick(e) {
+            let idx = parseInt(e.currentTarget.dataset.leftIdx);
+            leftItems.forEach(el => el.classList.remove('selected'));
+            e.currentTarget.classList.add('selected');
+            selectedLeftIndex = idx;
+        }
+
+        function onRightClick(e) {
+            if (selectedLeftIndex === null) {
+                alert('Сначала выберите фразу слева');
+                return;
+            }
+            let rightIdx = parseInt(e.currentTarget.dataset.rightIdx);
+            let existing = pairs.find(p => p.leftIdx === selectedLeftIndex || p.rightIdx === rightIdx);
+            if (existing) {
+                pairs = pairs.filter(p => p.leftIdx !== existing.leftIdx && p.rightIdx !== existing.rightIdx);
+            }
+            pairs.push({ leftIdx: selectedLeftIndex, rightIdx: rightIdx });
+            leftItems.forEach(el => el.classList.remove('selected'));
+            selectedLeftIndex = null;
+            drawLines();
+            checkTask5Complete();
+        }
+
+        function drawLines() {
+            let svg = document.querySelector('#connectorSvg5 svg');
+            svg.innerHTML = '';
+            let container = document.getElementById('connectorTask5');
+            let containerRect = container.getBoundingClientRect();
+            
+            pairs.forEach(pair => {
+                let leftEl = leftItems[pair.leftIdx];
+                let rightEl = rightItems[pair.rightIdx];
+                if (!leftEl || !rightEl) return;
+                
+                let leftRect = leftEl.getBoundingClientRect();
+                let rightRect = rightEl.getBoundingClientRect();
+                
+                let x1 = leftRect.right - containerRect.left - 5;
+                let y1 = leftRect.top + leftRect.height / 2 - containerRect.top;
+                let x2 = rightRect.left - containerRect.left + 5;
+                let y2 = rightRect.top + rightRect.height / 2 - containerRect.top;
+                
+                let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", x1);
+                line.setAttribute("y1", y1);
+                line.setAttribute("x2", x2);
+                line.setAttribute("y2", y2);
+                line.classList.add('connect-line');
+                svg.appendChild(line);
+            });
+        }
+
+        function checkTask5Complete() {
+            if (pairs.length !== 6) {
+                document.getElementById('next5').disabled = true;
+                document.getElementById('warning5').style.display = 'block';
+                return;
+            }
+            let allCorrect = true;
+            for (let i=0;i<leftItems.length;i++) {
+                let pair = pairs.find(p => p.leftIdx === i);
+                if (!pair) { allCorrect = false; break; }
+                let rightText = rightItems[pair.rightIdx].textContent;
+                let leftText = leftItems[i].textContent;
+                if (!(
+                    (leftText === 'две восьмых' && rightText === '2/8') ||
+                    (leftText === 'пять девятых' && rightText === '5/9') ||
+                    (leftText === 'три пятнадцатых' && rightText === '3/15') ||
+                    (leftText === 'семь десятых' && rightText === '7/10') ||
+                    (leftText === 'девять двенадцатых' && rightText === '9/12') ||
+                    (leftText === 'десять пятнадцатых' && rightText === '10/15')
+                )) { allCorrect = false; break; }
+            }
+            let nextBtn = document.getElementById('next5');
+            let warn = document.getElementById('warning5');
+            if (!allCorrect) {
+                warn.style.display = 'block';
+                nextBtn.disabled = true;
+            } else {
+                warn.style.display = 'none';
+                nextBtn.disabled = false;
+                if (!taskFirstTryDone[4]) {
+                    taskFirstTryDone[4] = true;
+                    scoreFirstTry++;
+                    counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                    attemptMsg.innerText = '🎉 Верно с первой попытки!';
+                }
+            }
+        }
+
+        // ----------- ЗАДАНИЕ 6 ----------
+        document.getElementById('task6Solution').addEventListener('input', function(e) {
+            let val = e.target.value.trim();
+            let nextBtn = document.getElementById('next6');
+            let warn = document.getElementById('warning6');
+            let filled = val !== "";
+            warn.style.display = filled ? 'none' : 'block';
+            nextBtn.disabled = !filled;
+            if (filled && T6_CORRECT.test(val) && !taskFirstTryDone[5]) {
+                taskFirstTryDone[5] = true;
+                scoreFirstTry++;
+                counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                attemptMsg.innerText = '🎉 Верно с первой попытки!';
+            }
+        });
+
+        // ----------- ЗАДАНИЕ 7 ----------
+        function checkExprFilled() {
+            let v1 = document.getElementById('expr1').value.trim();
+            let v2 = document.getElementById('expr2').value.trim();
+            let v3 = document.getElementById('expr3').value.trim();
+            let v4 = document.getElementById('expr4').value.trim();
+            let nextBtn = document.getElementById('finishBtn');
+            let warn = document.getElementById('warning7');
+            let allFilled = v1 !== "" && v2 !== "" && v3 !== "" && v4 !== "";
+            warn.style.display = allFilled ? 'none' : 'block';
+            nextBtn.disabled = !allFilled;
+            if (allFilled && v1 === EXPR_CORRECT[0] && v2 === EXPR_CORRECT[1] && v3 === EXPR_CORRECT[2] && v4 === EXPR_CORRECT[3] && !taskFirstTryDone[6]) {
+                taskFirstTryDone[6] = true;
+                scoreFirstTry++;
+                counterSpan.innerText = `✅ Верно с первой попытки: ${scoreFirstTry} / 7`;
+                attemptMsg.innerText = '🎉 Верно с первой попытки!';
+            }
+        }
+        document.getElementById('expr1').addEventListener('input', checkExprFilled);
+        document.getElementById('expr2').addEventListener('input', checkExprFilled);
+        document.getElementById('expr3').addEventListener('input', checkExprFilled);
+        document.getElementById('expr4').addEventListener('input', checkExprFilled);
+
+        // ----------- КНОПКИ ПЕРЕХОДА (ТОЛЬКО ЕСЛИ ЗАПОЛНЕНО) ----------
+        document.getElementById('next1').addEventListener('click', function() { if (!this.disabled) showTask(2); });
+        document.getElementById('next2').addEventListener('click', function() { if (!this.disabled) showTask(3); });
+        document.getElementById('next3').addEventListener('click', function() { if (!this.disabled) showTask(4); });
+        document.getElementById('next4').addEventListener('click', function() { if (!this.disabled) showTask(5); });
+        document.getElementById('next5').addEventListener('click', function() { if (!this.disabled) showTask(6); });
+        document.getElementById('next6').addEventListener('click', function() { if (!this.disabled) showTask(7); });
+
+        // ----------- ФИНИШ — ОТПРАВКА В ТАБЛИЦУ (ТОЧНО ПОД ВАШ СКРИПТ) ----------
+        document.getElementById('finishBtn').addEventListener('click', async function() {
+            if (this.disabled) return;
+            
+            // Вычисляем оценку ТОЛЬКО для отображения на экране (в таблицу её отправит скрипт)
+            let errors = 7 - scoreFirstTry;
+            let grade, message;
+            if (errors === 0) { grade = '5'; message = 'Отличная работа! Высокий уровень знаний!'; }
+            else if (errors <= 2) { grade = '4'; message = 'Хорошо! Но ты можешь лучше!'; }
+            else if (errors <= 5) { grade = '3'; message = 'Уровень знаний средний. Надо еще тренироваться!'; }
+            else { grade = '2'; message = 'Очень плохо! Заставь себя упорно тренироваться и тогда уровень знаний станет выше!'; }
+            
+            // Показываем финальный результат на странице
+            document.getElementById('finalResultPanel').innerHTML = `<div class="final-grade">${grade}</div><div class="final-message">${message}</div>`;
+            document.getElementById('finalResultPanel').style.display = 'block';
+            document.getElementById('task7Page').classList.remove('active-page');
+            
+            // Звёздная анимация (под блоком результатов)
+            for (let i=0;i<80;i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                star.innerText = '⭐';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.fontSize = (Math.random()*30+20) + 'px';
+                document.getElementById('starfield').appendChild(star);
+                setTimeout(()=>{star.remove();}, 5000);
+            }
+            
+            // ---------------------------------------------------------
+            // ОТПРАВКА В GOOGLE ТАБЛИЦУ — ТОЛЬКО ПОЛЯ, КОТОРЫЕ ЖДЁТ ВАШ СКРИПТ
+            // Ваш скрипт ожидает: name, correct, total
+            // ---------------------------------------------------------
+            const fullNameStr = lastName + ' ' + firstName;
+            
+            // Данные строго по образцу из вашего Apps Script
+            let data = {
+                name: fullNameStr,      // Фамилия Имя
+                correct: scoreFirstTry, // количество верных первых попыток
+                total: 7               // всего заданий
+            };
+            
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',   // обязательно для Apps Script
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            } catch (e) {
+                // no-cors не даёт прочитать ответ, ошибка не выбрасывается
+            }
+        });
+
+        // Перерисовка линий при изменении размера окна
+        window.addEventListener('resize', function() {
+            if (currentTask === 5) drawLines();
+        });
+    </script>
+</body>
+</html>
